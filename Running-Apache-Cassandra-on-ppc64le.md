@@ -1,2 +1,24 @@
-Running Apache Cassandra on ppc64le Linux still requires small changes to the distributed package. We are working with the community to integrate these changes to the upstream version. For now, we summarize the required changes in this page.
+Running Apache Cassandra on ppc64le Linux still requires small changes to the distributed package. We are working with the community to integrate these changes to the upstream version. For now, we summarize the required changes in this page. We assume Cassandra 3.x. In the steps below, `$CASSANDRA_HOME` refers to your Cassandra's installation directory.
+
+1. Increase the Java stack size.
+```
+$ sed -i -e s/Xss256/Xss512/g $CASSANDRA_HOME/conf/jvm.options
+```
+
+2. Download and install [the ppc64le-enabled lz4 library](https://ibm.box.com/s/w6gkfsdk1zai5z2b0gpkxbn6fz925jgg).
+```
+$ rm $CASSANDRA_HOME/lib/lz4-1.3.0.jar
+$ cp lz4-1.3-SNAPSHOT.jar $CASSANDRA_HOME/lib
+```
+
+3. Download and install [the latest JNA library](https://github.com/java-native-access/jna) (4.4.0 as of June 20, 2017).
+```
+$ rm $CASSANDRA_HOME/lib/jna-4.0.0.jar
+$ cp jna-4.4.0.jar $CASSANDRA_HOME/lib
+```
+
+4. Download and install [the ppc64le native library](https://ibm.box.com/s/ijsh6s1zlyfj50d7umsnzi2g2dcp9le9) of SIGAR.
+```
+$ cp libsigar-ppc64le-linux.so $CASSANDRA_HOME/lib/sigar-bin
+```
 
