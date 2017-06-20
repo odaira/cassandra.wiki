@@ -26,10 +26,12 @@ $ cp libsigar-ppc64le-linux.so $CASSANDRA_HOME/lib/sigar-bin
 
 ## Building Apache Cassandra on ppc64le
 
-If you can build Cassandra from source, we recommend applying [this patch](https://ibm.box.com/s/d35rb04ria84iur1yv32kernu6i9y0h3) to enable unaligned memory access on ppc64le. The patch should apply to recent Cassandra 3.x releases.
+If you build Cassandra from source, we recommend applying [this patch](https://ibm.box.com/s/d35rb04ria84iur1yv32kernu6i9y0h3) to enable unaligned memory access on ppc64le. The patch should apply to recent Cassandra 3.x releases.
 
 ```
 $ cd $CASSANDRA_HOME
 $ patch -p1 < /path/to/your/Architecture-ppc64le.patch
 $ ant
 ```
+
+After building Cassandra, please follow the steps described in the previous section.
