@@ -5,6 +5,8 @@ Running Apache Cassandra on ppc64le Linux still requires small changes to the di
 $ sed -i -e s/Xss256/Xss512/g $CASSANDRA_HOME/conf/jvm.options
 ```
 
+None of the following steps are mandatory in terms of functionality, but we recommend them for better performance.
+
 2. Download and install [the ppc64le-enabled lz4 library](https://ibm.box.com/s/w6gkfsdk1zai5z2b0gpkxbn6fz925jgg).
 ```
 $ rm $CASSANDRA_HOME/lib/lz4-1.3.0.jar
@@ -22,3 +24,12 @@ $ cp jna-4.4.0.jar $CASSANDRA_HOME/lib
 $ cp libsigar-ppc64le-linux.so $CASSANDRA_HOME/lib/sigar-bin
 ```
 
+## Building Apache Cassandra on ppc64le
+
+If you can build Cassandra from source, we recommend applying [this patch](https://ibm.box.com/s/d35rb04ria84iur1yv32kernu6i9y0h3) to enable unaligned memory access on ppc64le. The patch should apply to recent Cassandra 3.x releases.
+
+```
+$ cd $CASSANDRA_HOME
+$ patch -p1 < /path/to/your/Architecture-ppc64le.patch
+$ ant
+```
