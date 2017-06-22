@@ -33,5 +33,3 @@ $ cd $CASSANDRA_HOME
 $ patch -p1 < /path/to/your/Architecture-ppc64le.patch
 $ ant
 ```
-
-After building Cassandra, please follow the steps described in the previous section.
