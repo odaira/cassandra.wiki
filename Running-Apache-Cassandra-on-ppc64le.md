@@ -5,7 +5,7 @@ Running Apache Cassandra on ppc64le Linux still requires small changes to the di
 $ sed -i -e s/Xss256/Xss512/g $CASSANDRA_HOME/conf/jvm.options
 ```
 
-2. Specify a proper architecture property to the JVM, if you have to use old OpenJDK. Old OpenJDK had a bug that the `os.arch` property was incorrectly defined as `ppc64`, not `ppc64le`. If you are using the latest system-default OpenJDK8 (as of June 22, 2017), then there is no problem, but if you have to use old OpenJDK, then you must specify `-Dos.arch=ppc64le` to the JVM. You can add it to the `conf/jvm.options` file of Cassandra, or you can add it to the `JVM_EXTRA_OPTS` environment variable like this:
+2. Specify a proper architecture property to the JVM, if you have to use old OpenJDK (8u66-b01-4 or before). Old OpenJDK had a bug that the `os.arch` property was incorrectly defined as `ppc64`, not `ppc64le`. If you are using the latest system-default OpenJDK8 (as of June 22, 2017), then there is no problem, but if you have to use old OpenJDK, then you must specify `-Dos.arch=ppc64le` to the JVM. You can add it to the `conf/jvm.options` file of Cassandra, or you can add it to the `JVM_EXTRA_OPTS` environment variable like this:
 ```
 # This assumes bash
 $ export JVM_EXTRA_OPTS="$JVM_EXTRA_OPTS -Dos.arch=ppc64le"
