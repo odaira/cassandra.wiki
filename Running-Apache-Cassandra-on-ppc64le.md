@@ -1,4 +1,4 @@
-Running Apache Cassandra on ppc64le Linux still requires small changes to the distributed package. We are working with the community to integrate these changes to the upstream version. For now, we summarize the necessary changes in this page. We assume Cassandra 3.x. In the following steps, `$CASSANDRA_HOME` refers to your Cassandra's installation directory.
+Running Apache Cassandra on ppc64le Linux still requires small changes to the distributed package. We are working with the community to integrate these changes to the upstream version. For now, we summarize the necessary changes in this page. We assume Cassandra 3.x and later. In the following steps, `$CASSANDRA_HOME` refers to your Cassandra's installation directory.
 
 1. Increase the Java stack size.
 ```
@@ -16,7 +16,7 @@ If you build Cassandra from source as explained below and if you have to use old
 $ export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dos.arch=ppc64le"
 ```
 
-3. Download and install [the latest JNA library](https://github.com/java-native-access/jna) (4.4.0 as of June 20, 2017). The included jna-4.0.0.jar does not support ppc64le.
+3. (For Cassandra 3.x only; Cassandra 4.x and later do not need this step) Download and install [the latest JNA library](https://github.com/java-native-access/jna) (4.4.0 as of June 20, 2017). The included jna-4.0.0.jar does not support ppc64le.
 ```
 $ rm $CASSANDRA_HOME/lib/jna-4.0.0.jar
 $ cp jna-4.4.0.jar $CASSANDRA_HOME/lib
@@ -26,13 +26,13 @@ $ cp jna-4.4.0.jar $CASSANDRA_HOME/lib
 
 None of the following steps are mandatory in terms of functionality, but we recommend them for better performance.
 
-4. Download and install [the ppc64le-enabled lz4 library](https://ibm.box.com/s/w6gkfsdk1zai5z2b0gpkxbn6fz925jgg). The included lz4-1.3.0.jar does not natively support ppc64le and falls back to a slow Java version.
+4. (For Cassandra 3.x only; Cassandra 4.x and later do not need this step) Download and install [the ppc64le-enabled lz4 library](http://repo1.maven.org/maven2/org/lz4/lz4-java/1.4.0/lz4-java-1.4.0.jar). The included lz4-1.3.0.jar does not natively support ppc64le and falls back to the slow Java version.
 ```
 $ rm $CASSANDRA_HOME/lib/lz4-1.3.0.jar
-$ cp lz4-1.3-SNAPSHOT.jar $CASSANDRA_HOME/lib
+$ cp lz4-java-1.4.0.jar $CASSANDRA_HOME/lib
 ```
 
-5. Download and install [the ppc64le native library](https://ibm.box.com/s/ijsh6s1zlyfj50d7umsnzi2g2dcp9le9) of SIGAR. The included version of SIGAR does not support ppc64le.
+5. (For Cassandra 3.x only; Cassandra 4.x and later do not need this step) Download and install [the ppc64le native library](https://ibm.box.com/s/ijsh6s1zlyfj50d7umsnzi2g2dcp9le9) of SIGAR. The included version of SIGAR does not support ppc64le.
 ```
 $ cp libsigar-ppc64le-linux.so $CASSANDRA_HOME/lib/sigar-bin
 ```
