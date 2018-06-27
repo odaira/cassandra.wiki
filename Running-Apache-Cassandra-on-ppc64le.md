@@ -16,7 +16,7 @@ If you build Cassandra from source as explained below and if you have to use old
 $ export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dos.arch=ppc64le"
 ```
 
-3. (For Cassandra 3.x only; Cassandra 4.x and later do not need this step) Download and install [the latest JNA library](https://github.com/java-native-access/jna) (4.4.0 as of June 20, 2017). The included jna-4.0.0.jar does not support ppc64le.
+3. (For Cassandra 2.x only; Cassandra 3.x and later do not need this step) Download and install [the latest JNA library](https://github.com/java-native-access/jna) (4.4.0 as of June 20, 2017). The included jna-4.0.0.jar does not support ppc64le.
 ```
 $ rm $CASSANDRA_HOME/lib/jna-4.0.0.jar
 $ cp jna-4.4.0.jar $CASSANDRA_HOME/lib
